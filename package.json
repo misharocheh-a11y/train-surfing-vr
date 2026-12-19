@@ -1,0 +1,16 @@
+{
+  "name": "train-surfing-vr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт VR-игры Train Surfing VR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}
