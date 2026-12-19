@@ -9,7 +9,11 @@ const NAV = [['/','Главная'],['/game','Об игре'],['/news','Ново
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const send = (res, code, body, type = 'text/plain; charset=utf-8') => { res.writeHead(code, {'Content-Type': type, 'X-Content-Type-Options': 'nosniff'}); res.end(body); };
 
+function releaseDate() {
+  try { return process.env.RELEASE_DATE || JSON.parse(fs.readFileSync(R('data/config.json'), 'utf8')).releaseDate || ''; } catch (e) { return ''; }
+}
 function render(res, code, title, content, active) {
+  content = content.replace('{{release}}', esc(releaseDate()));
   const nav = NAV.map(([h, t]) => `<a class="link${h === active ? ' on' : ''}" href="${h}">${t}</a>`).join('');
   send(res, code, fs.readFileSync(R('pages/layout.html'), 'utf8').replace('{{title}}', esc(title)).replace('{{nav}}', nav).replace('{{content}}', () => content), TYPES['.html']);
 }
