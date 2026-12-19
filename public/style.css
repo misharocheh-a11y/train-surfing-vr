@@ -121,3 +121,14 @@ img,svg{max-width:100%}
   td,th{font-size:16px;padding:6px}
 }
 @media (max-width:360px){nav a.link{padding:0 11px;font-size:18px}h1{font-size:15vw}}
+
+/* ===== Обратный отсчёт ===== */
+.count{margin:0 0 24px}
+.count-t{margin:0 0 8px;color:var(--cyan);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.count-g{display:inline-grid;grid-template-columns:repeat(4,minmax(64px,1fr));gap:10px}
+.count-g div{padding:8px 6px 6px;text-align:center;background:rgba(47,139,255,.1);border:2px solid var(--blue);box-shadow:0 0 16px rgba(47,139,255,.35);transform:rotate(-1.5deg)}
+.count-g div:nth-child(even){transform:rotate(1.5deg)}
+.count-g b{display:block;font:400 clamp(30px,8vw,46px)/1 var(--tag);text-shadow:2px 2px 0 #000;font-variant-numeric:tabular-nums}
+.count-g span{font-size:16px;color:var(--muted)}
+.count.done .count-g{display:none}.count.done .count-t{font:400 clamp(28px,7vw,40px)/1.1 var(--tag);text-transform:none;color:var(--paper);letter-spacing:0}
+@media (max-width:600px){.count-g{display:grid;gap:8px}.count-g span{font-size:15px}}
